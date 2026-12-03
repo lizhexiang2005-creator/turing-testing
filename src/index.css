@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+:root {
+  /* Dynamic Art-Era Theme Defaults (Atelier Dawn — dynamically updated per Art Era!) */
+  --era-bg: #FAF4E8;
+  --era-bg-2: #F2E8D5;
+  --ink-primary: #191716;
+  --ink-secondary: #544E46;
+  --ink-muted: #837A6E;
+  --accent-primary: #D94929;
+  --accent-cta-ink: #FFFBF5;
+  --surface-tint: rgba(255, 252, 245, 0.76);
+  --surface-hover: rgba(255, 252, 245, 0.94);
+  --border-hairline: rgba(25, 23, 22, 0.12);
+  --border-strong: rgba(25, 23, 22, 0.28);
+  --glass-bg: rgba(250, 244, 232, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --pigment-1: #1E4ED8;
+  --pigment-2: #D94929;
+  --pigment-3: #F2B705;
+
+  --signal-human: #1D6E49;
+  --signal-human-soft: rgba(29, 110, 73, 0.14);
+  --signal-bot: #D13B2E;
+  --signal-bot-soft: rgba(209, 59, 46, 0.14);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--era-bg);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--era-bg);
+  color: var(--ink-primary);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: color 360ms ease, background-color 620ms var(--ease-out);
+}
+
+/* Subtle archival canvas texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 17px;
+  }
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--accent-cta-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Typography */
+.font-serif-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Apple HIG Liquid Glass — ONLY on floating functional layer (top bar & bottom share sheet),
+   refracting the vibrant art-history colors gliding underneath! */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: background-color 480ms ease, border-color 480ms ease;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: var(--era-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--border-strong);
+  }
+}
+
+/* Soft translucent art-tint surfaces for floating interactive choices (NOT heavy boxes) */
+.art-choice {
+  background-color: var(--surface-tint);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-hairline);
+  transition:
+    transform 170ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+/* Emil Design Engineering tactile press */
+.pressable {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 170ms ease,
+    border-color 170ms ease,
+    color 170ms ease,
+    opacity 170ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+/* Gate hover effects behind fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  .art-choice:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: var(--border-strong);
+    transform: translateX(6px);
+  }
+  .slip-tilted-left:hover:not(:disabled),
+  .slip-tilted-right:hover:not(:disabled) {
+    transform: rotate(0deg) translateY(-3px);
+    background-color: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+  .primary-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -10px rgba(0, 0, 0, 0.26);
+  }
+  .secondary-btn:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+  .icon-btn:hover:not(:disabled) {
+    background-color: var(--surface-tint);
+    color: var(--ink-primary);
+  }
+}
+
+.slip-tilted-left {
+  transform: rotate(-1.3deg);
+  transition: transform 240ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.slip-tilted-right {
+  transform: rotate(1.2deg);
+  transition: transform 240ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+}
+
+/* Living organic ambient drift (compositor-only GPU transform) */
+@keyframes eraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.018);
+  }
+}
+
+.era-ambient-float {
+  animation: eraDrift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Concentric blind-hold ripple */
+@keyframes holdRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.42;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.hold-ripple-ring {
+  animation: holdRipple 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .era-ambient-float,
+  .hold-ripple-ring {
+    animation: none;
+  }
+}
+
+/* Custom Range Input for Renaissance Hanging Frame */
+input[type="range"].turing-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 38px;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+input[type="range"].turing-slider:active {
+  cursor: grabbing;
+}
+
+input[type="range"].turing-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+input[type="range"].turing-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  border: 3px solid var(--era-bg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  margin-top: -11.5px;
+  transition: transform 150ms var(--ease-out);
+}
+
+input[type="range"].turing-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+input[type="range"].turing-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+input[type="range"].turing-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  border: 3px solid var(--era-bg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active:not(:disabled),
+  .art-choice:hover:not(:disabled),
+  .slip-tilted-left,
+  .slip-tilted-right {
+    transform: none;
+  }
+}

@@ -67,6 +67,8 @@ export interface RandomCoinQuestion extends BaseQuestion {
   kind: 'random-coin';
   subtitle: string;
   totalTaps: number;
+  leftLabel?: string;
+  rightLabel?: string;
 }
 
 export interface FreehandCircleQuestion extends BaseQuestion {
@@ -132,6 +134,7 @@ export interface TelemetrySummary {
   totalHesitations: number;
   holdDurationMs?: number;
   holdErrorMs?: number;
+  holdTargetMs?: number;
   sliderAngle?: number;
   randomSwitches?: number;
   circlePerfection?: number;

@@ -63,9 +63,9 @@ export function HoldTimerQuestion({
     const tick = () => {
       if (holdStartRef.current === null) return;
       const nowElapsed = performance.now() - holdStartRef.current;
-      // Subtle ambient watercolor ink bloom — intentionally non-linear so it never acts as a ruler
-      onInkSpread?.(Math.min(1, nowElapsed / 4200));
-      if (nowElapsed >= 6800) {
+      const maxHoldMs = Math.max(6800, question.targetMs * 1.9);
+      onInkSpread?.(Math.min(1, nowElapsed / (question.targetMs * 1.4)));
+      if (nowElapsed >= maxHoldMs) {
         endHold();
         return;
       }

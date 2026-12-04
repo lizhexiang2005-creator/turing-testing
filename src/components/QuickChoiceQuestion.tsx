@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Check } from 'lucide-react';
 import type { ArtEraTheme } from '../core/artEras';
@@ -15,6 +15,17 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 export function QuickChoiceQuestion({ question, era, onAnswer }: QuickChoiceQuestionProps) {
   const shouldReduceMotion = useReducedMotion();
+
+  // Randomize option order per question mount so players cannot game A/B/C/D positions
+  const shuffledOptions = useMemo(() => {
+    const copy = [...question.options];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }, [question]);
+
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [viaKeyboard, setViaKeyboard] = useState(false);
   const startTimeRef = useRef<number>(performance.now());
@@ -59,14 +70,14 @@ export function QuickChoiceQuestion({ question, era, onAnswer }: QuickChoiceQues
     const handleKeyDown = (e: KeyboardEvent) => {
       if (lockedRef.current) return;
       const idx = Number(e.key) - 1;
-      if (idx >= 0 && idx < question.options.length) {
+      if (idx >= 0 && idx < shuffledOptions.length) {
         e.preventDefault();
-        commitChoice(question.options[idx], true);
+        commitChoice(shuffledOptions[idx], true);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [question]);
+  }, [shuffledOptions]);
 
   const handleHoverOption = (optionId: string) => {
     const arr = hoveredIdsRef.current;
@@ -75,12 +86,11 @@ export function QuickChoiceQuestion({ question, era, onAnswer }: QuickChoiceQues
     }
   };
 
-  // Non-uniform Emil stagger delays (never blocks interaction)
   const delays = [0, 0.035, 0.065, 0.09];
 
   return (
     <div className="flex flex-col gap-3">
-      {question.options.map((opt, idx) => {
+      {shuffledOptions.map((opt, idx) => {
         const isSelected = selectedId === opt.id;
         const pigment = era.palette[idx % era.palette.length];
         return (

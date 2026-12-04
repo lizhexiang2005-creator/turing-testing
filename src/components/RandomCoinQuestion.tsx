@@ -69,6 +69,9 @@ export function RandomCoinQuestion({ question, onAnswer }: RandomCoinQuestionPro
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [sequence]);
 
+  const leftLabel = question.leftLabel ?? '正';
+  const rightLabel = question.rightLabel ?? '反';
+
   return (
     <div className="flex flex-col items-center py-2">
       {/* 8-Slot Strip with crisp 3D coin-flip micro-spin */}
@@ -102,7 +105,7 @@ export function RandomCoinQuestion({ question, onAnswer }: RandomCoinQuestionPro
                 border: val ? 'none' : '1.5px dashed var(--border-strong)',
               }}
             >
-              {val ? (isH ? '正' : '反') : idx + 1}
+              {val ? (isH ? leftLabel : rightLabel) : idx + 1}
             </motion.div>
           );
         })}
@@ -120,7 +123,9 @@ export function RandomCoinQuestion({ question, onAnswer }: RandomCoinQuestionPro
             color: '#FFFDF8',
           }}
         >
-          <span className="font-serif-editorial text-[34px] font-black leading-none">正</span>
+          <span className="font-serif-editorial text-[34px] font-black leading-none">
+            {leftLabel}
+          </span>
         </button>
 
         <button
@@ -133,7 +138,9 @@ export function RandomCoinQuestion({ question, onAnswer }: RandomCoinQuestionPro
             color: '#FFFDF8',
           }}
         >
-          <span className="font-serif-editorial text-[34px] font-black leading-none">反</span>
+          <span className="font-serif-editorial text-[34px] font-black leading-none">
+            {rightLabel}
+          </span>
         </button>
       </div>
 

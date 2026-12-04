@@ -382,6 +382,7 @@ export function computeTestResult(
     totalHesitations,
     holdDurationMs: holdAns?.holdDurationMs,
     holdErrorMs: holdAns?.holdErrorMs,
+    holdTargetMs: holdAns?.holdTargetMs,
     sliderAngle: sliderAns?.sliderAngle,
     randomSwitches: coinAns?.randomSwitches,
     circlePerfection: circleAns?.circlePerfection,
@@ -410,7 +411,10 @@ function buildEvidenceLine(t: TelemetrySummary, botScore: number): string {
     return `徒手画圆圆度高达 ${t.circlePerfection}%，手臂稳定性疑似搭载步进电机`;
   }
   if (t.holdErrorMs !== undefined && t.holdErrorMs <= 85 && t.holdDurationMs !== undefined) {
-    return `盲测 3 秒实际按出 ${(t.holdDurationMs / 1000).toFixed(2)} 秒，误差仅 ${t.holdErrorMs}ms，疑似内置原子钟`;
+    const targetLabel = ((t.holdTargetMs ?? 3000) / 1000).toFixed(
+      (t.holdTargetMs ?? 3000) % 1000 === 0 ? 0 : 1,
+    );
+    return `盲测 ${targetLabel} 秒实际按出 ${(t.holdDurationMs / 1000).toFixed(2)} 秒，误差仅 ${t.holdErrorMs}ms，疑似内置原子钟`;
   }
   if (t.sliderAngle !== undefined && Math.abs(t.sliderAngle) <= 1.2) {
     return `无标尺状态下仍把歪画框拉到 ${t.sliderAngle.toFixed(1)}° 绝对水平，强迫症对齐实锤`;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { HoldTimerQuestion as HoldTimerQ, QuestionAnswerRecord } from '@turing/core';
 import { evaluateHoldTimer } from '@turing/core';
@@ -157,7 +157,7 @@ export function HoldTimerQuestion({
         <motion.button
           type="button"
           disabled={phase === 'locked'}
-          onPointerDown={(e) => {
+          onPointerDown={(e: PointerEvent<HTMLButtonElement>) => {
             e.currentTarget.setPointerCapture(e.pointerId);
             startHold();
           }}

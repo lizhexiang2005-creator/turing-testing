@@ -26,15 +26,15 @@ jobs:
           node-version: 22
           cache: 'npm'
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
-      - name: Build
-        run: npm run build
+        run: npm install --workspace=@turing/web --workspace=@turing/core --legacy-peer-deps --registry=https://registry.npmjs.org
+      - name: Build Web
+        run: npm run build:web
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './apps/web/dist'
 
   deploy:
     environment:

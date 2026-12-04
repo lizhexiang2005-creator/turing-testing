@@ -1,28 +1,23 @@
 {
-  "name": "human-pass",
+  "name": "turing-testing-monorepo",
   "private": true,
-  "version": "1.0.0",
-  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "lucide-react": "^0.511.0",
-    "motion": "^12.15.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sonner": "^2.0.3",
-    "vaul": "^1.1.2"
+    "dev:web": "npm run dev --workspace=@turing/web",
+    "build:web": "npm run build --workspace=@turing/web",
+    "dev:weapp": "npm run dev:weapp --workspace=@turing/weapp",
+    "build:weapp": "npm run build:weapp --workspace=@turing/weapp"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.7",
-    "@types/react": "^19.1.5",
-    "@types/react-dom": "^19.1.5",
-    "@vitejs/plugin-react": "^4.5.0",
-    "tailwindcss": "^4.1.7",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "@babel/plugin-proposal-class-properties": "^7.18.6",
+    "@babel/preset-react": "^7.24.7",
+    "react-refresh": "^0.14.0",
+    "webpack": "5.91.0"
+  },
+  "overrides": {
+    "webpack": "5.91.0"
   }
 }

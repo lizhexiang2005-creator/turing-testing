@@ -1,0 +1,1221 @@
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  transition: color 360ms ease;
+}
+
+/* ==================== Full-Bleed Art Era Backdrop ==================== */
+.art-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.art-blob {
+  position: absolute;
+  transition: background-color 600ms ease, opacity 600ms ease;
+  animation: blobFloat 14s ease-in-out infinite;
+}
+
+.art-blob-tl {
+  top: -110rpx;
+  left: -130rpx;
+  width: 440rpx;
+  height: 440rpx;
+  border-radius: 58% 42% 64% 36% / 44% 58% 42% 56%;
+}
+
+.art-blob-tr {
+  top: 40rpx;
+  right: -140rpx;
+  width: 380rpx;
+  height: 380rpx;
+  border-radius: 46% 54% 40% 60% / 58% 42% 58% 42%;
+  animation-delay: -4s;
+}
+
+.art-blob-br {
+  bottom: -140rpx;
+  right: -90rpx;
+  width: 480rpx;
+  height: 480rpx;
+  border-radius: 62% 38% 52% 48% / 48% 60% 40% 52%;
+  animation-delay: -8s;
+}
+
+.song-ink-bloom {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 340rpx;
+  height: 340rpx;
+  border-radius: 9999px;
+  border-width: 2rpx;
+  border-style: solid;
+  transition: transform 140ms linear, opacity 140ms linear;
+}
+
+.pop-halftone-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image: radial-gradient(#d91b6b 3rpx, transparent 3rpx);
+  background-size: 32rpx 32rpx;
+}
+
+@keyframes blobFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-16rpx) scale(1.03);
+  }
+}
+
+/* ==================== Custom Top Bar ==================== */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding-left: 36rpx;
+  padding-right: 205rpx; /* Leave safe clearance for WeChat native capsule */
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.logo-glyph {
+  position: relative;
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.logo-half {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 19rpx;
+  height: 38rpx;
+}
+
+.logo-dot {
+  position: absolute;
+  top: 7rpx;
+  right: 4rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 9999px;
+}
+
+.brand-turing {
+  font-family: Menlo, monospace;
+  font-size: 28rpx;
+  font-weight: 800;
+  letter-spacing: 3rpx;
+}
+
+.brand-testing {
+  font-family: Menlo, monospace;
+  font-size: 28rpx;
+  font-weight: 500;
+  letter-spacing: 3rpx;
+  opacity: 0.68;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.nav-counter {
+  font-family: Menlo, monospace;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.nav-icon-btn {
+  padding: 6rpx 14rpx;
+  border-radius: 9999px;
+}
+
+.nav-icon-text {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+/* ==================== Stage Container ==================== */
+.stage-main {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  padding-left: 44rpx;
+  padding-right: 44rpx;
+  padding-bottom: 96rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fade-in {
+  animation: stageEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.press-active {
+  transform: scale(0.965) !important;
+  opacity: 0.92;
+}
+
+/* ==================== Landing ==================== */
+.landing-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pk-banner {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 26rpx;
+  border-radius: 9999px;
+  border-width: 1rpx;
+  border-style: solid;
+  margin-bottom: 44rpx;
+}
+
+.pk-banner-text {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.pk-dismiss {
+  font-size: 24rpx;
+  opacity: 0.65;
+  padding: 4rpx 8rpx;
+}
+
+.motif-hero {
+  position: relative;
+  width: 220rpx;
+  height: 140rpx;
+  margin-bottom: 42rpx;
+}
+
+.motif-cobalt {
+  position: absolute;
+  left: 18rpx;
+  top: 22rpx;
+  width: 102rpx;
+  height: 98rpx;
+  background-color: #1e4ed8;
+  border-radius: 56% 44% 58% 42% / 48% 54% 46% 52%;
+}
+
+.motif-eye-light {
+  position: absolute;
+  left: 44rpx;
+  top: 34rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 9999px;
+  background-color: #faf4e8;
+}
+
+.motif-sun {
+  position: absolute;
+  right: 22rpx;
+  top: 12rpx;
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 9999px;
+  background-color: #f2b705;
+}
+
+.motif-eye-dark {
+  position: absolute;
+  left: 24rpx;
+  top: 28rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 9999px;
+  background-color: #191716;
+}
+
+.motif-smile {
+  position: absolute;
+  left: 46rpx;
+  bottom: 18rpx;
+  width: 128rpx;
+  height: 44rpx;
+  border-bottom: 10rpx solid #d94929;
+  border-radius: 0 0 9999px 9999px;
+}
+
+.hero-title-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-bottom: 26rpx;
+}
+
+.hero-title-underline-group {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  margin-right: 6rpx;
+}
+
+.hero-title {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 74rpx;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -2rpx;
+}
+
+.hero-wave-line {
+  width: 100%;
+  height: 8rpx;
+  border-radius: 9999px;
+  margin-top: 4rpx;
+  transform: rotate(-1.5deg);
+}
+
+.hero-subtitle {
+  font-size: 30rpx;
+  line-height: 1.65;
+  max-width: 580rpx;
+  margin-bottom: 64rpx;
+}
+
+.cta-pill {
+  width: 100%;
+  max-width: 480rpx;
+  height: 104rpx;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 18rpx 38rpx -14rpx rgba(25, 23, 22, 0.28);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-hero {
+  max-width: 460rpx;
+}
+
+.hero-footnote {
+  margin-top: 32rpx;
+  font-family: Menlo, monospace;
+  font-size: 22rpx;
+}
+
+/* ==================== Quiz Arena ==================== */
+.arena-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-header {
+  margin-bottom: 48rpx;
+}
+
+.question-title {
+  display: block;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 14rpx;
+}
+
+.question-sub {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.progress-track {
+  margin-top: 56rpx;
+  width: 100%;
+  height: 4rpx;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Quick Choice */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.choice-pill {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  min-height: 112rpx;
+  padding: 24rpx 32rpx;
+  border-radius: 9999px;
+  border-width: 2rpx;
+  border-style: solid;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+}
+
+.choice-badge {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Menlo, monospace;
+  font-size: 22rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.choice-label {
+  font-size: 29rpx;
+  font-weight: 500;
+  line-height: 1.45;
+  flex: 1;
+}
+
+/* Hold Timer */
+.hold-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36rpx 0;
+}
+
+.hold-disc-wrap {
+  position: relative;
+  width: 300rpx;
+  height: 300rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.hold-ripple {
+  position: absolute;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 9999px;
+  border-width: 3rpx;
+  border-style: solid;
+  animation: holdRipple 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hold-ripple-delay {
+  animation-delay: 0.65s;
+}
+
+@keyframes holdRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+
+.hold-disc {
+  position: relative;
+  z-index: 2;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 9999px;
+  border-width: 2rpx;
+  border-style: solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+}
+
+.hold-disc.is-holding {
+  transform: scale(0.92);
+}
+
+.hold-disc-title {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+
+.hold-disc-sub {
+  font-size: 24rpx;
+  opacity: 0.82;
+}
+
+.station-hint {
+  font-size: 25rpx;
+  text-align: center;
+}
+
+/* Direct-Drag Hanging Frame */
+.tilt-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tilt-canvas {
+  width: 100%;
+  height: 410rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.brass-pin {
+  position: relative;
+  z-index: 10;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 9999px;
+  background-color: #a67c37;
+  border: 4rpx solid #2d1f14;
+}
+
+.hanging-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -10rpx;
+  transform-origin: top center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hanging-assembly.is-dragging {
+  transition: none;
+}
+
+.hanging-twine {
+  position: relative;
+  width: 200rpx;
+  height: 60rpx;
+}
+
+.twine-left,
+.twine-right {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3rpx;
+  height: 92rpx;
+  background-color: #6e5136;
+  transform-origin: top center;
+}
+
+.twine-left {
+  transform: rotate(48deg);
+}
+
+.twine-right {
+  transform: rotate(-48deg);
+}
+
+.gilded-frame {
+  width: 320rpx;
+  height: 244rpx;
+  background-color: #fcf6e9;
+  border: 10rpx solid #4a331e;
+  border-radius: 10rpx;
+  padding: 18rpx;
+  box-shadow: 0 24rpx 44rpx -12rpx rgba(45, 31, 20, 0.28);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.gilded-frame.is-active {
+  border-color: #9e2b25;
+  transform: scale(1.03);
+}
+
+.gilded-inner {
+  width: 100%;
+  height: 100%;
+  border: 3rpx solid #c8963e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-head {
+  position: relative;
+  width: 112rpx;
+  height: 86rpx;
+  border: 4rpx solid #2d1f14;
+  border-radius: 52% 48% 50% 50% / 58% 58% 42% 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-ear {
+  position: absolute;
+  top: -16rpx;
+  width: 26rpx;
+  height: 26rpx;
+  border-top: 4rpx solid #2d1f14;
+  border-left: 4rpx solid #2d1f14;
+  background-color: #fcf6e9;
+}
+
+.cat-ear-l {
+  left: 10rpx;
+  transform: rotate(22deg);
+}
+
+.cat-ear-r {
+  right: 10rpx;
+  transform: rotate(68deg);
+}
+
+.cat-eyes {
+  display: flex;
+  gap: 28rpx;
+  margin-bottom: 10rpx;
+}
+
+.cat-eye {
+  width: 9rpx;
+  height: 9rpx;
+  border-radius: 9999px;
+  background-color: #2d1f14;
+}
+
+.cat-smile {
+  width: 24rpx;
+  height: 10rpx;
+  border-bottom: 4rpx solid #2d1f14;
+  border-radius: 0 0 9999px 9999px;
+}
+
+/* AI Detector Slips */
+.slip-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.quote-slip {
+  padding: 36rpx;
+  border-radius: 32rpx;
+  border-width: 2rpx;
+  border-style: solid;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.slip-left {
+  transform: rotate(-1.2deg);
+}
+
+.slip-right {
+  transform: rotate(1.1deg);
+}
+
+.slip-tag {
+  align-self: flex-start;
+  padding: 6rpx 20rpx;
+  border-radius: 9999px;
+  font-family: Menlo, monospace;
+  font-size: 21rpx;
+  font-weight: 700;
+}
+
+.slip-text {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 31rpx;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* Random Coin 8-tap */
+.coin-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.coin-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14rpx;
+  margin-bottom: 64rpx;
+}
+
+.coin-slot {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 9999px;
+  border-width: 2rpx;
+  border-style: dashed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 28rpx;
+  font-weight: 700;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coin-slot.is-filled {
+  border-style: solid;
+  transform: scale(1.04);
+}
+
+.coin-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56rpx;
+  margin-bottom: 44rpx;
+}
+
+.coin-disc {
+  width: 210rpx;
+  height: 210rpx;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffdf8;
+  box-shadow: 0 20rpx 40rpx -12rpx rgba(0, 0, 0, 0.25);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coin-disc-red {
+  background-color: #dc3424;
+}
+
+.coin-disc-blue {
+  background-color: #1b52c6;
+}
+
+.coin-disc-text {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 62rpx;
+  font-weight: 900;
+}
+
+/* Freehand Circle Canvas */
+.circle-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circle-pad-wrap {
+  position: relative;
+  width: 100%;
+  height: 440rpx;
+  border-radius: 36rpx;
+  border-width: 3rpx;
+  border-style: dashed;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.circle-pad-guide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  pointer-events: none;
+  font-size: 26rpx;
+  opacity: 0.72;
+}
+
+.circle-pad-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 9999px;
+}
+
+.circle-pad-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== Analysis ==================== */
+.analysis-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.analysis-dots {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.analysis-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 9999px;
+  animation: dotBounce 0.9s ease-in-out infinite;
+}
+
+.dot-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.dot-delay-2 {
+  animation-delay: 0.3s;
+}
+
+@keyframes dotBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16rpx);
+  }
+}
+
+.analysis-title {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  margin-bottom: 44rpx;
+}
+
+.analysis-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.analysis-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx 28rpx;
+  border-radius: 9999px;
+  text-align: left;
+  transition: opacity 200ms ease;
+}
+
+.analysis-check {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 9999px;
+  border-width: 2rpx;
+  border-style: solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.analysis-line-text {
+  font-size: 26rpx;
+}
+
+/* ==================== Result Exhibition ==================== */
+.result-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.result-tabs {
+  display: flex;
+  padding: 8rpx;
+  border-radius: 9999px;
+  border-width: 1rpx;
+  border-style: solid;
+}
+
+.result-tab {
+  flex: 1;
+  height: 70rpx;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.exhibition-card {
+  background-color: #fffdf8;
+  color: #191716;
+  border-radius: 36rpx;
+  padding: 28rpx;
+  box-shadow: 0 28rpx 60rpx -18rpx rgba(25, 23, 22, 0.18);
+  border: 1rpx solid rgba(25, 23, 22, 0.08);
+  transform: rotate(-0.8deg);
+}
+
+.aura-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 290rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  background-color: #f7efe0;
+}
+
+.aura-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.aura-plate-tag {
+  position: absolute;
+  bottom: 14rpx;
+  left: 16rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 9999px;
+  background-color: rgba(255, 252, 246, 0.85);
+  color: #191716;
+  font-family: Menlo, monospace;
+  font-size: 18rpx;
+  font-weight: 600;
+}
+
+.exhibition-meta {
+  margin-top: 24rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.exhibition-meta-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.exhibition-serial {
+  display: block;
+  font-family: Menlo, monospace;
+  font-size: 20rpx;
+  opacity: 0.55;
+  margin-bottom: 6rpx;
+}
+
+.exhibition-tier {
+  display: block;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 36rpx;
+  font-weight: 900;
+  margin-bottom: 10rpx;
+}
+
+.name-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.name-input-label {
+  font-size: 23rpx;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.name-input {
+  flex: 1;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #191716;
+  border-bottom: 1rpx dashed rgba(25, 23, 22, 0.25);
+  padding: 2rpx 4rpx;
+}
+
+.rubber-stamp {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 9999px;
+  border-width: 4rpx;
+  border-style: solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transform: rotate(-10deg);
+}
+
+.rubber-stamp-inner {
+  width: 114rpx;
+  height: 114rpx;
+  border-radius: 9999px;
+  border-width: 2rpx;
+  border-style: dashed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-en {
+  font-family: Menlo, monospace;
+  font-size: 16rpx;
+  font-weight: 700;
+}
+
+.stamp-zh {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.verdict-block {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+  padding: 4rpx 6rpx;
+}
+
+.score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24rpx;
+}
+
+.score-big {
+  font-family: Menlo, monospace;
+  font-size: 92rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.score-label {
+  font-size: 22rpx;
+}
+
+.score-human {
+  font-family: Menlo, monospace;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.verdict-comment {
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.pigment-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.pigment-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 22rpx;
+  border-radius: 9999px;
+  border-width: 1rpx;
+  border-style: solid;
+}
+
+.pigment-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 9999px;
+}
+
+.pigment-label {
+  font-size: 23rpx;
+}
+
+.pigment-val {
+  font-family: Menlo, monospace;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.evidence-quote {
+  border-left-width: 5rpx;
+  border-left-style: solid;
+  padding-left: 20rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.evidence-prefix {
+  font-weight: 700;
+}
+
+/* Dual Compare */
+.dual-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.dual-headline {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 48rpx;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.dual-summary {
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.dual-grid {
+  display: flex;
+  gap: 20rpx;
+}
+
+.dual-plaque {
+  flex: 1;
+  background-color: #fffdf8;
+  color: #191716;
+  border-radius: 28rpx;
+  padding: 28rpx 24rpx;
+  border: 2rpx solid rgba(25, 23, 22, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.dual-plaque.is-winner {
+  border-color: #1d6e49;
+}
+
+.dual-role {
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.dual-name {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.dual-score {
+  font-family: Menlo, monospace;
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dual-tier {
+  font-size: 22rpx;
+  opacity: 0.72;
+}
+
+/* Action Buttons */
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.cta-share-btn {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 104rpx;
+}
+
+.secondary-action-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.secondary-pill {
+  flex: 1;
+  height: 92rpx;
+  border-radius: 9999px;
+  border-width: 1rpx;
+  border-style: solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  font-weight: 600;
+  transition: transform 140ms ease;
+}
+
+/* Offscreen Canvas for High-Res PNG Export */
+.offscreen-poster-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 1080px;
+  height: 1440px;
+}
